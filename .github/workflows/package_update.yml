@@ -3,6 +3,11 @@ name: Sync @actual-app/api
 on:
   workflow_dispatch:
     inputs:
+      branch:
+        description: "Target branch to update (defaults to web_server)"
+        required: false
+        default: "web_server"
+        type: string
       version:
         description: "Exact @actual-app/api version (leave blank for latest)"
         required: false
@@ -18,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.branch || github.ref_name }}
 
       - uses: actions/setup-node@v7
         with:
